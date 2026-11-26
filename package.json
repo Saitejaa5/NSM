@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "generate:media": "node scripts/generate-media-manifest.cjs",
+    "watch:media": "node scripts/watch-media.cjs",
+    "build": "npm run generate:media && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

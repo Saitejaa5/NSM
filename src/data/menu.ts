@@ -1,109 +1,131 @@
 export interface MenuItem {
+  id: string;
   name: string;
   description: string;
-  price: number | null; // null = to be confirmed by owner
-  image: string;
+  price: string | null; // null = price to be provided by owner
+  image: string;        // filename in public/media/photos/food/
   veg: boolean;
-  tag?: string;
-  confirmed?: boolean;
+  category: 'VEG' | 'PANEER' | 'CHICKEN';
+  preparation: 'Steamed' | 'Fried' | 'Kurkuri';
 }
 
 export interface MenuCategory {
-  category: string;
-  note: string;
+  id: 'VEG' | 'PANEER' | 'CHICKEN';
+  label: string;
   items: MenuItem[];
 }
 
-export const menuImage = {
-  kurkuri:
-    "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
-  steamed:
-    "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80",
-  steamer:
-    "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80",
-  plate:
-    "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80",
-  noodles:
-    "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
-  curry:
-    "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
-};
+// Image filenames (stored in public/media/photos/food/)
+// Three unique images reused across all categories by preparation style.
+// If a file is missing, the MenuPreview component shows a placeholder.
+export const menuImage = (filename: string) => `/media/photos/food/${filename}`;
 
-export const menu: MenuCategory[] = [
+export const menuCategories: MenuCategory[] = [
   {
-    category: "Kurkuri Momos",
-    note: "Confirmed house favourite",
+    id: 'VEG',
+    label: 'VEG',
     items: [
       {
-        name: "Veg Kurkuri Momos",
-        description:
-          "Crispy, golden and packed with flavour — a crunchy take on the classic momo.",
+        id: 'veg-steamed',
+        name: 'Veg Steamed Momos',
+        description: '',
         price: null,
-        image: menuImage.kurkuri,
+        image: menuImage('steamed-momos.jpg'),
         veg: true,
-        tag: "Signature",
-        confirmed: true,
+        category: 'VEG',
+        preparation: 'Steamed',
+      },
+      {
+        id: 'veg-fried',
+        name: 'Veg Fried Momos',
+        description: '',
+        price: null,
+        image: menuImage('fried-momos.jpg'),
+        veg: true,
+        category: 'VEG',
+        preparation: 'Fried',
+      },
+      {
+        id: 'veg-kurkuri',
+        name: 'Veg Kurkuri Momos',
+        description: '',
+        price: null,
+        image: menuImage('kurkuri-momos.jpg'),
+        veg: true,
+        category: 'VEG',
+        preparation: 'Kurkuri',
       },
     ],
   },
   {
-    category: "Steamed Momos",
-    note: "Category — dishes to be confirmed",
+    id: 'PANEER',
+    label: 'PANEER',
     items: [
       {
-        name: "Classic Steamed Momos",
-        description:
-          "Soft, delicate pleats served piping hot with homemade chutney. Full dish list coming soon.",
+        id: 'paneer-steamed',
+        name: 'Paneer Steamed Momos',
+        description: '',
         price: null,
-        image: menuImage.steamed,
+        image: menuImage('steamed-momos.jpg'),
         veg: true,
-        confirmed: false,
+        category: 'PANEER',
+        preparation: 'Steamed',
+      },
+      {
+        id: 'paneer-fried',
+        name: 'Paneer Fried Momos',
+        description: '',
+        price: null,
+        image: menuImage('fried-momos.jpg'),
+        veg: true,
+        category: 'PANEER',
+        preparation: 'Fried',
+      },
+      {
+        id: 'paneer-kurkuri',
+        name: 'Paneer Kurkuri Momos',
+        description: '',
+        price: null,
+        image: menuImage('kurkuri-momos.jpg'),
+        veg: true,
+        category: 'PANEER',
+        preparation: 'Kurkuri',
       },
     ],
   },
   {
-    category: "Soya Specials",
-    note: "Category — dishes to be confirmed",
+    id: 'CHICKEN',
+    label: 'CHICKEN',
     items: [
       {
-        name: "Soya Chaap Specials",
-        description:
-          "Loved by reviewers — juicy soya preparations with bold, homely masalas. Menu updating soon.",
+        id: 'chicken-steamed',
+        name: 'Chicken Steamed Momos',
+        description: '',
         price: null,
-        image: menuImage.curry,
-        veg: true,
-        tag: "Reviewer favourite",
-        confirmed: false,
+        image: menuImage('steamed-momos.jpg'),
+        veg: false,
+        category: 'CHICKEN',
+        preparation: 'Steamed',
       },
-    ],
-  },
-  {
-    category: "North-Eastern Favourites",
-    note: "Category — dishes to be confirmed",
-    items: [
       {
-        name: "North-Eastern Plates",
-        description:
-          "Comforting North-Eastern inspired snacks and sides. Ask in-store for today's specials.",
+        id: 'chicken-fried',
+        name: 'Chicken Fried Momos',
+        description: '',
         price: null,
-        image: menuImage.noodles,
-        veg: true,
-        confirmed: false,
+        image: menuImage('fried-momos.jpg'),
+        veg: false,
+        category: 'CHICKEN',
+        preparation: 'Fried',
       },
-    ],
-  },
-  {
-    category: "Homemade Specials",
-    note: "Category — dishes to be confirmed",
-    items: [
       {
-        name: "Homemade Chutneys & Sides",
-        description:
-          "Fresh chutneys made in-house daily — the taste reviewers keep mentioning.",
+        id: 'chicken-kurkuri',
+        name: 'Chicken Kurkuri Momos',
+        description: '',
         price: null,
-        image: menuImage.plate,
-        veg: true,
-        confirmed: false,
+        image: menuImage('kurkuri-momos.jpg'),
+        veg: false,
+        category: 'CHICKEN',
+        preparation: 'Kurkuri',
       },
     ],
   },
