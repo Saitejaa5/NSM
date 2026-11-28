@@ -115,9 +115,7 @@ export default function MenuPreview() {
             <Reveal delay={0.1}>
               <p className="mt-3 max-w-xl text-ink-600">
                 Freshly prepared momos across three categories — VEG, PANEER and
-                CHICKEN — each available steamed, fried or kurkuri. Prices and
-                descriptions are set by the owner; update them in
-                <code className="font-mono text-xs">src/data/menu.ts</code>.
+                CHICKEN — each available steamed, fried or kurkuri.
               </p>
             </Reveal>
           </div>

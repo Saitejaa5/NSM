@@ -157,11 +157,7 @@ export default function FoodGallery() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-4 max-w-xl mx-auto text-ink-600">
-              Photographs and videos from our kitchen. Add new files to{' '}
-              <code className="font-mono text-xs bg-ink-950/10 px-2 py-1 rounded">
-                public/media/
-              </code>
-              and they appear here automatically.
+              Photographs and videos from our kitchen.
             </p>
           </Reveal>
         </div>
