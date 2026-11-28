@@ -15,10 +15,12 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
-// Image filenames (stored in public/media/photos/food/)
+// Image filenames (stored in public/media/menu/)
 // Three unique images reused across all categories by preparation style.
+// These are separate from the food gallery (public/media/photos/food/) so
+// menu photos never appear in the website gallery.
 // If a file is missing, the MenuPreview component shows a placeholder.
-export const menuImage = (filename: string) => `/media/photos/food/${filename}`;
+export const menuImage = (filename: string) => `/media/menu/${filename}`;
 
 export const menuCategories: MenuCategory[] = [
   {
