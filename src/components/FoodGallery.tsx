@@ -23,7 +23,7 @@ function GalleryCard({ item, onSelect }: GalleryCardProps) {
   return (
     <motion.div
       whileHover={{ y: -6 }}
-      className="relative overflow-hidden rounded-[1rem] border border-ink-950/8 bg-ink-900 shadow-lg cursor-pointer group"
+      className="relative overflow-hidden rounded-2xl border border-ink-950/10 bg-ink-900 shadow-lg shadow-ink-950/10 cursor-pointer group hover:shadow-2xl hover:shadow-ink-950/20 transition-shadow duration-300"
       onClick={() => onSelect(item)}
     >
       {isVideo ? (
@@ -39,7 +39,7 @@ function GalleryCard({ item, onSelect }: GalleryCardProps) {
           alt={item.filename}
           loading="lazy"
           decoding="async"
-          className="w-full h-[220px] object-cover transition-transform duration-700 group-hover:scale-105"
+          className="w-full h-[360px] object-cover transition-transform duration-700 group-hover:scale-105"
           onLoad={() => setImageLoaded(true)}
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
@@ -49,15 +49,10 @@ function GalleryCard({ item, onSelect }: GalleryCardProps) {
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" />
       <div className="absolute bottom-3 left-3 right-3">
-        <div className="flex items-center justify-between">
-          <h4 className="font-display text-sm font-extrabold text-cream-50 truncate">
-            {item.filename.replace(/\.[^/.]+$/, '')}
-          </h4>
-          <span className="text-[10px] font-bold text-gold-400 uppercase tracking-wider">
-            {item.type === 'photo' ? 'PHOTO' : 'VIDEO'}
-          </span>
-        </div>
-        <p className="mt-1 text-[10px] text-cream-50/60 truncate">
+        <span className="text-[10px] font-bold text-gold-400 uppercase tracking-wider block text-center">
+          {item.type === 'photo' ? 'PHOTO' : 'VIDEO'}
+        </span>
+        <p className="mt-1 text-[10px] text-cream-50/60 truncate text-center">
           {item.category}
         </p>
       </div>
@@ -224,7 +219,8 @@ export default function FoodGallery() {
         {/* Gallery grid */}
         <Reveal delay={0.2}>
           <div
-            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="grid gap-6"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}
           >
             {filteredItems.length === 0 ? (
               <div className="col-span-full flex flex-col items-center justify-center py-20 text-center">
@@ -239,40 +235,28 @@ export default function FoodGallery() {
             ) : (
               Object.entries(groupedByCategory).map(([cat, catItems]) => (
                 <React.Fragment key={cat}>
-                  <div className="col-span-full mb-2">
-                    <p className="text-xs font-extrabold text-ink-500 uppercase tracking-wider pb-1">
+                  <div className="col-span-full mb-8">
+                    <p className="text-sm font-extrabold text-ink-500 uppercase tracking-wider pb-1">
                       {cat.charAt(0).toUpperCase() + cat.slice(1)}
                     </p>
                   </div>
-                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {catItems.map((item) => (
-                      <GalleryCard
-                        key={item.id}
-                        item={item}
-                        onSelect={
-                          viewMode === 'photos'
-                            ? handlePhotoSelect
-                            : handleVideoSelect
-                        }
-                      />
-                    ))}
-                  </div>
+                  {catItems.map((item) => (
+                    <GalleryCard
+                      key={item.id}
+                      item={item}
+                      onSelect={
+                        viewMode === 'photos'
+                          ? handlePhotoSelect
+                          : handleVideoSelect
+                      }
+                    />
+                  ))}
                 </React.Fragment>
               ))
             )}
           </div>
         </Reveal>
 
-        {/* Footer note about regeneration */}
-        <Reveal delay={0.25}>
-          <p className="mt-10 text-center text-xs text-ink-500/60">
-            Gallery is auto-generated from{' '}
-            <code className="font-mono">public/media/</code>
-            . Run{' '}
-            <code className="font-mono">npm run generate:media</code>
-            after adding new files, or use the dev watcher.
-          </p>
-        </Reveal>
       </div>
 
       <MediaLightbox

@@ -151,15 +151,6 @@ export default function MenuPreview() {
           </div>
         </Reveal>
 
-        {/* Empty state notice */}
-        <Reveal delay={0.2}>
-          {activeCat?.items.some((i) => i.price === null) && (
-            <p className="mt-6 text-center text-sm text-ink-500">
-              Some prices are not yet set. Update <code className="font-mono text-xs">src/data/menu.ts</code>
-              and refresh.
-            </p>
-          )}
-        </Reveal>
       </div>
     </section>
   );
